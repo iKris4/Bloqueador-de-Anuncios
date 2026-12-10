@@ -1,5 +1,5 @@
 /**
- * NullAD — Escudos Activos en Página (ISOLATED world)
+ * NullAD Lite — Escudos Activos en Página (ISOLATED world)
  * 1. Puente de configuración y alertas visuales para Anti-ClickFix (Shadow DOM).
  * 2. Detector heurístico bajo demanda (solo en hover) de botones de descarga falsos y capas invisibles.
  */
@@ -232,7 +232,7 @@
         }
       </style>
       <div class="box" role="alert">
-        <div class="head"><span class="dot"></span>NullAD bloqueó un intento de ClickFix</div>
+        <div class="head"><span class="dot"></span>NullAD Lite bloqueó un intento de ClickFix</div>
         <div class="desc">Esta página intentó copiar silenciosamente un comando ejecutable a tu portapapeles:</div>
         <div class="code" id="preview"></div>
         <div class="actions">
@@ -392,7 +392,7 @@
       if (isLarge && isClickable && isTransparent) {
         return {
           el: target,
-          reason: "⚠ NullAD: Capa invisible detectada (posible anuncio oculto)"
+          reason: "⚠ NullAD Lite: Capa invisible detectada (posible anuncio oculto)"
         };
       }
     }
@@ -768,7 +768,7 @@
         }
       </style>
       <div class="banner" role="alert">
-        <div class="head"><span class="dot"></span>Posible sitio fraudulento detectado por NullAD</div>
+        <div class="head"><span class="dot"></span>Posible sitio fraudulento detectado por NullAD Lite</div>
         <div class="body" id="reason"></div>
         <div class="meta">
           <div>Sitio actual: <b id="cur-host"></b></div>
@@ -1068,7 +1068,7 @@
       <div class="hl" id="hl"></div>
       <div class="bar" id="bar" hidden>
         <div class="title">
-          <span>Selector Visual — NullAD</span>
+          <span>Selector Visual — NullAD Lite</span>
           <span class="hint">ESC para cancelar</span>
         </div>
         <input type="text" id="sel" aria-label="Selector CSS" />

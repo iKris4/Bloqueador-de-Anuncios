@@ -1,5 +1,5 @@
 /**
- * NullAD — Escudo Streaming para Twitch (MAIN world)
+ * NullAD Lite — Escudo Streaming para Twitch (MAIN world)
  * 1. Limpia banners display (Amazon/Twitch) y tarjetas patrocinadas en el directorio sin falsos positivos.
  * 2. Neutraliza marcadores de anuncios SSAI en playlists HLS (.m3u8) y envuelve Workers de reproducción.
  */

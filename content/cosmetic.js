@@ -1,5 +1,5 @@
 /**
- * NullAD — Ultra-Lightweight CSS Cosmetic Filter (document_start)
+ * NullAD Lite — Ultra-Lightweight CSS Cosmetic Filter (document_start)
  * Inyecta una sola hoja de estilos estática sin MutationObserver ni bucles en DOM.
  */
 

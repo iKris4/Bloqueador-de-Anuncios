@@ -1,7 +1,7 @@
 ﻿<#
 .SYNOPSIS
 Valida la integridad estructural, reglas DNR, cosmetic-sites, referencias DOM/JS,
-mensajería y balance sintáctico de todos los archivos de NullAD.
+mensajería y balance sintáctico de todos los archivos de NullAD Lite.
 #>
 
 $ErrorActionPreference = "Stop"

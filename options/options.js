@@ -1,5 +1,5 @@
 /**
- * NullAD — Options Dashboard Controller
+ * NullAD Lite — Options Dashboard Controller
  */
 
 (() => {
@@ -570,7 +570,7 @@
   btnExport.addEventListener("click", () => {
     if (!currentState) return;
     const exportPayload = {
-      app: "NullAD",
+      app: "NullAD Lite",
       version: "1.2.0",
       exportedAt: new Date().toISOString(),
       enabled: currentState.enabled,

@@ -1,5 +1,5 @@
 /**
- * NullAD — Escudo Streaming para YouTube (MAIN world)
+ * NullAD Lite — Escudo Streaming para YouTube (MAIN world)
  * 1. Poda adPlacements, playerAds y adSlots de respuestas player/next y ytInitialPlayerResponse.
  * 2. Auto-skip y silencio instantáneo de respaldo si un anuncio logra mostrarse en el reproductor.
  */

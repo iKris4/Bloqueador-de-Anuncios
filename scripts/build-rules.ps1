@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
 Compila listas comunitarias actualizadas (Peter Lowe, EasyList Spanish, uBlock Filters,
 uBlock Quick Fixes, EasyList, HaGeZi Light, uBlock Badware, Phishing Army, HaGeZi TIF Mini,

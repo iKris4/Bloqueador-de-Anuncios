@@ -1,5 +1,5 @@
 /**
- * NullAD — Escudo Anti-Popunder y Proxy First-Party (MAIN world)
+ * NullAD Lite — Escudo Anti-Popunder y Proxy First-Party (MAIN world)
  * 1. Bloquea scripts inyectados dinámicamente con firma de proxy anti-adblock o cargadores de banners.
  * 2. Intercepta fetch/XHR hacia prefijos data-origin y hosts bloqueados con sobrecarga mínima.
  * 3. Bloquea popunders (window.open) dirigidos a redireccionadores conocidos o disparados sin clic intencional.

@@ -1,6 +1,6 @@
-# NullAD — Bloqueador de Publicidad, Streaming y Escudo Web Inteligente (v1.2.0)
+# NullAD Lite — Bloqueador de Publicidad, Streaming y Escudo Web Inteligente (v1.2.0)
 
-**NullAD** es una extensión de navegador ultraligera construida sobre **Manifest V3** que combina filtrado nativo en C++ (`declarativeNetRequest`) con escudos especializados para streaming (Twitch y YouTube), seguridad activa y personalización visual.
+**NullAD Lite** es una extensión de navegador ultraligera construida sobre **Manifest V3** que combina filtrado nativo en C++ (`declarativeNetRequest`) con escudos especializados para streaming (Twitch y YouTube), seguridad activa y personalización visual.
 
 ## Características principales
 
@@ -20,7 +20,7 @@
 4. **Escudo Anti-ClickFix (Secuestro de Portapapeles)**: Intercepta en `MAIN` world intentos maliciosos de copiar comandos ejecutables (`powershell`, `mshta`, `cmd`, `certutil`, `curl | sh`) al portapapeles.
 5. **Detector Visual de Botones Falsos y Capas Invisibles**: Analiza elementos bajo demanda al pasar el cursor (`pointerover`), advirtiendo cuando un botón de *"Descargar"* redirige a un dominio externo sospechoso o existe una capa invisible superpuesta.
 6. **Detector Offline de Suplantación (Anti-Phishing)** y **Escudo Anti-Fugas WebRTC** (`chrome.privacy`).
-7. **Pausa Aislada por Pestaña y Temporal**: Pausa NullAD durante **15 minutos**, **1 hora**, **solo esta pestaña** (usando `updateSessionRules` con `tabIds`) o **permanente**.
+7. **Pausa Aislada por Pestaña y Temporal**: Pausa NullAD Lite durante **15 minutos**, **1 hora**, **solo esta pestaña** (usando `updateSessionRules` con `tabIds`) o **permanente**.
 
 ## Instalación en el navegador (Modo Desarrollador)
 
@@ -29,8 +29,8 @@ Compatible con **Google Chrome**, **Microsoft Edge**, **Brave**, **Opera** y nav
 1. Abre `chrome://extensions` (o `edge://extensions` / `brave://extensions`).
 2. Activa el **Modo de desarrollador**.
 3. Haz clic en **Cargar descomprimida** (*Load unpacked*).
-4. Selecciona la carpeta del proyecto (`NullAD` o `AC Block`).
-5. Fija el icono de **NullAD** en la barra de herramientas.
+4. Selecciona la carpeta del proyecto (`NullAD Lite` o `AC Block`).
+5. Fija el icono de **NullAD Lite** en la barra de herramientas.
 
 ## Estructura del proyecto
 

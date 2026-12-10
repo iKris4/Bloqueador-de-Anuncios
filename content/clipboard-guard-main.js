@@ -1,5 +1,5 @@
 /**
- * NullAD — Escudo Anti-ClickFix / Secuestro de Portapapeles (MAIN world)
+ * NullAD Lite — Escudo Anti-ClickFix / Secuestro de Portapapeles (MAIN world)
  * Intercepta intentos maliciosos de páginas web de copiar comandos ejecutables
  * (PowerShell, mshta, cmd, certutil, curl|sh) al portapapeles.
  */
@@ -63,7 +63,7 @@
             }
             if (isMaliciousPayload(text)) {
               notifyBlocked(text);
-              return Promise.reject(new DOMException("Bloqueado por NullAD (Anti-ClickFix)", "NotAllowedError"));
+              return Promise.reject(new DOMException("Bloqueado por NullAD Lite (Anti-ClickFix)", "NotAllowedError"));
             }
           }
           return origWriteText(text);

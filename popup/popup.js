@@ -1,5 +1,5 @@
 /**
- * NullAD — Popup Controller
+ * NullAD Lite — Popup Controller
  */
 
 (() => {

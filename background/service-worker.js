@@ -1,5 +1,5 @@
 /**
- * NullAD — Background Service Worker (Manifest V3)
+ * NullAD Lite — Background Service Worker (Manifest V3)
  * Motor nativo declarativeNetRequest, pausa temporal con chrome.alarms,
  * limpiador de URLs, telemetría diferida y registro de escudos activos.
  */
@@ -468,7 +468,7 @@ async function syncDNR(state) {
   });
 
   await chrome.action.setTitle({
-    title: state.enabled ? "NullAD — Protección Activa" : "NullAD — Protección Pausada"
+    title: state.enabled ? "NullAD Lite — Protección Activa" : "NullAD Lite — Protección Pausada"
   });
 }
 
@@ -494,7 +494,7 @@ async function syncWebRTCPrivacy(state) {
     return {
       ok: false,
       status,
-      reason: "Permiso 'privacy' no activo. Recarga NullAD en chrome://extensions."
+      reason: "Permiso 'privacy' no activo. Recarga NullAD Lite en chrome://extensions."
     };
   }
   if (status.levelOfControl === "controlled_by_other_extensions") {

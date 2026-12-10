@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "NullAD — Bloqueador de Publicidad y Malware",
-  "short_name": "NullAD",
+  "name": "NullAD Lite — Bloqueador de Publicidad y Malware",
+  "short_name": "NullAD Lite",
   "version": "1.2.0",
   "description": "Bloqueador ultraligero de publicidad, streaming (Twitch/YouTube), malware, ClickFix, botones falsos y rastreadores con motor nativo Manifest V3.",
   "permissions": [
@@ -18,7 +18,7 @@
   ],
   "action": {
     "default_popup": "popup/popup.html",
-    "default_title": "NullAD — Protección Activa",
+    "default_title": "NullAD Lite — Protección Activa",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
