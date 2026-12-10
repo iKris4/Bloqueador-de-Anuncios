@@ -1,0 +1,14 @@
+# Chrome / Chromium generated metadata
+_metadata/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Packaged extension archives & logs
+*.zip
+*.crx
+*.pem
+*.log
+.env

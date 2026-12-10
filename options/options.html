@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AC Block — Panel de Control</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="../icons/icon48.png" alt="AC Block" class="sidebar-logo" />
+        <div>
+          <div class="sidebar-title">AC Block</div>
+          <div class="sidebar-version">v1.2.0 • Motor MV3</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Secciones del panel">
+        <button class="nav-item active" data-view="overview" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+          </svg>
+          <span>Resumen</span>
+        </button>
+
+        <button class="nav-item" data-view="filters" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span>Filtros y Escudos</span>
+        </button>
+
+        <button class="nav-item" data-view="whitelist" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <span>Lista Blanca</span>
+        </button>
+
+        <button class="nav-item" data-view="custom" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+          </svg>
+          <span>Reglas Personalizadas</span>
+        </button>
+
+        <button class="nav-item" data-view="performance" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span>Rendimiento y Respaldo</span>
+        </button>
+
+        <button class="nav-item" data-view="about" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>Acerca de</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-status-box">
+        <div class="sidebar-status-row">
+          <span id="sidebar-status-dot" class="status-dot active"></span>
+          <span id="sidebar-status-text" class="sidebar-status-label">Protección Activa</span>
+        </div>
+        <button id="btn-global-toggle" class="btn-secondary-sm" type="button">Desactivar</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- View 1: Overview -->
+      <section id="view-overview" class="view active">
+        <div class="view-header">
+          <div>
+            <h1>Resumen de Protección</h1>
+            <p class="view-subtitle">Métricas acumuladas y actividad reciente del motor de filtrado nativo y escudos activos.</p>
+          </div>
+          <button id="btn-reset-stats" class="btn-danger-ghost" type="button">Reiniciar estadísticas</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card total">
+            <span class="kpi-label">Total Protegido</span>
+            <span id="kpi-total" class="kpi-value">0</span>
+            <span class="kpi-foot">Acciones de bloqueo y limpieza</span>
+          </div>
+          <div class="kpi-card ads">
+            <span class="kpi-label">Publicidad</span>
+            <span id="kpi-ads" class="kpi-value">0</span>
+            <span class="kpi-foot">Banners, scripts y pop-ups</span>
+          </div>
+          <div class="kpi-card malware">
+            <span class="kpi-label">Malware y ClickFix</span>
+            <span id="kpi-malware" class="kpi-value">0</span>
+            <span class="kpi-foot">Amenazas, mineros y portapapeles</span>
+          </div>
+          <div class="kpi-card trackers">
+            <span class="kpi-label">Rastreo y URLs</span>
+            <span id="kpi-trackers" class="kpi-value">0</span>
+            <span class="kpi-foot">Trackers y enlaces limpiados</span>
+          </div>
+        </div>
+
+        <div class="savings-grid">
+          <div class="savings-card data">
+            <div class="savings-meta">
+              <span class="kpi-label">Datos ahorrados (est.)</span>
+              <span id="kpi-data-saved" class="savings-value">0 KB</span>
+              <span class="kpi-foot">Tráfico publicitario y de rastreo evitado</span>
+            </div>
+          </div>
+          <div class="savings-card time">
+            <div class="savings-meta">
+              <span class="kpi-label">Tiempo ahorrado (est.)</span>
+              <span id="kpi-time-saved" class="savings-value">0 s</span>
+              <span class="kpi-foot">Tiempo de carga estimado recuperado</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Distribución de Actividad</h2>
+            <span id="dist-summary" class="muted-note">Sin actividad registrada</span>
+          </div>
+          <div class="dist-bar" aria-label="Distribución de eventos por categoría">
+            <div id="bar-ads" class="dist-seg ads" style="width: 0%"></div>
+            <div id="bar-malware" class="dist-seg malware" style="width: 0%"></div>
+            <div id="bar-trackers" class="dist-seg trackers" style="width: 0%"></div>
+            <div id="bar-urlclean" class="dist-seg urlclean" style="width: 0%"></div>
+            <div id="bar-custom" class="dist-seg custom" style="width: 0%"></div>
+          </div>
+          <div class="dist-legend">
+            <span><i class="dot ads"></i>Publicidad</span>
+            <span><i class="dot malware"></i>Malware / ClickFix</span>
+            <span><i class="dot trackers"></i>Rastreadores</span>
+            <span><i class="dot urlclean"></i>URLs limpiadas</span>
+            <span><i class="dot custom"></i>Personalizado</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Actividad Reciente</h2>
+            <span class="muted-note">Últimos 50 eventos</span>
+          </div>
+          <div class="table-wrap">
+            <table class="activity-table">
+              <thead>
+                <tr>
+                  <th>Dominio</th>
+                  <th>Categoría</th>
+                  <th>Momento</th>
+                </tr>
+              </thead>
+              <tbody id="recent-tbody"></tbody>
+            </table>
+            <div id="recent-empty" class="empty-state">
+              Navega por la web para ver en tiempo real las peticiones bloqueadas y enlaces limpiados por AC Block.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 2: Filters & Shields -->
+      <section id="view-filters" class="view">
+        <div class="view-header">
+          <div>
+            <h1>Filtros y Escudos Activos</h1>
+            <p class="view-subtitle">Controla cada capa de red y protección inteligente en tiempo real.</p>
+          </div>
+          <button id="btn-update-filters" class="btn-primary btn-update-filters" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            <span id="btn-update-label">Actualizar filtros</span>
+          </button>
+        </div>
+
+        <div class="filter-sync-bar">
+          <span id="filter-sync-status" class="filter-sync-status">80,022 reglas base activas • Auto-sync cada 24 h • Pulsa para sincronizar ahora</span>
+          <span id="filter-sync-feedback" class="filter-sync-feedback" role="status"></span>
+        </div>
+
+        <div class="filter-cards">
+          <div class="filter-card">
+            <div class="filter-card-info">
+              <div class="filter-title-row">
+                <h3>Publicidad y Pop-ups</h3>
+                <span class="pill-count">45,021 reglas DNR</span>
+              </div>
+              <p>Bloquea redes publicitarias invasivas, banners, anuncios nativos y scripts de ventanas emergentes antes de descargarse.</p>
+            </div>
+            <button id="opt-toggle-ads" class="switch" role="switch" aria-checked="true" aria-label="Activar lista de publicidad"></button>
+          </div>
+
+          <div class="filter-card">
+            <div class="filter-card-info">
+              <div class="filter-title-row">
+                <h3>Malware, Phishing y Criptomineros</h3>
+                <span class="pill-count">20,000 reglas DNR</span>
+              </div>
+              <p>Impide la carga completa de dominios maliciosos, adware, secuestradores de navegador y mineros de criptomonedas.</p>
+            </div>
+            <button id="opt-toggle-malware" class="switch" role="switch" aria-checked="true" aria-label="Activar lista de malware"></button>
+          </div>
+
+          <div class="filter-card">
+            <div class="filter-card-info">
+              <div class="filter-title-row">
+                <h3>Anti-Rastreo y Telemetría</h3>
+                <span class="pill-count">15,000 reglas DNR</span>
+              </div>
+              <p>Detiene scripts de analítica invasiva, grabación de sesiones, beacons y píxeles de seguimiento entre sitios.</p>
+            </div>
+            <button id="opt-toggle-trackers" class="switch" role="switch" aria-checked="true" aria-label="Activar lista anti-rastreo"></button>
+          </div>
+
+          <div class="filter-card">
+            <div class="filter-card-info">
+              <div class="filter-title-row">
+                <h3>Desintoxicador Nativo de URLs</h3>
+                <span class="pill-count">46 parámetros • 0% JS</span>
+              </div>
+              <p>Elimina automáticamente parámetros de rastreo (<code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>, <code>si</code>, <code>igshid</code>) en el motor C++ antes de abrir la página.</p>
+            </div>
+            <button id="opt-toggle-urlclean" class="switch" role="switch" aria-checked="true" aria-label="Activar limpiador de URLs"></button>
+          </div>
+
+          <div class="filter-card">
+            <div class="filter-card-info">
+              <div class="filter-title-row">
+                <h3>Escudo Anti-ClickFix (Portapapeles)</h3>
+                <span class="pill-count accent-rose">Nuevo</span>
+              </div>
+              <p>Intercepta intentos de páginas web de copiar silenciosamente comandos maliciosos (<code>powershell</code>, <code>mshta</code>, <code>cmd</code>, <code>curl | sh</code>) a tu portapapeles.</p>
+            </div>
+            <button id="opt-toggle-clickfix" class="switch" role="switch" aria-checked="true" aria-label="Activar escudo Anti-ClickFix"></button>
+          </div>
+
+          <div class="filter-card">
+            <div class="filter-card-info">
+              <div class="filter-title-row">
+                <h3>Detector Visual de Botones Falsos y Capas Invisibles</h3>
+                <span class="pill-count accent-amber">Solo en hover</span>
+              </div>
+              <p>Analiza enlaces de descarga y capas transparentes al pasar el cursor, mostrando una advertencia visual con el dominio real antes de que hagas clic.</p>
+            </div>
+            <button id="opt-toggle-fakebtn" class="switch" role="switch" aria-checked="true" aria-label="Activar detector de botones falsos"></button>
+          </div>
+
+          <div class="filter-card">
+            <div class="filter-card-info">
+              <div class="filter-title-row">
+                <h3>Filtro Cosmético CSS</h3>
+                <span class="pill-count">CSS estático</span>
+              </div>
+              <p>Oculta contenedores vacíos de anuncios mediante una única hoja de estilos en <code>document_start</code> sin observar mutaciones del DOM.</p>
+            </div>
+            <button id="opt-toggle-cosmetic" class="switch" role="switch" aria-checked="true" aria-label="Activar filtro cosmético"></button>
+          </div>
+
+          <div class="filter-card">
+            <div class="filter-card-info">
+              <div class="filter-title-row">
+                <h3>Escudo Streaming (Twitch y YouTube)</h3>
+                <span class="pill-count accent-rose">Nuevo</span>
+              </div>
+              <p>Oculta banners patrocinados, neutraliza anuncios SSAI en playlists HLS de Twitch y poda anuncios en reproductores de YouTube.</p>
+            </div>
+            <button id="opt-toggle-streaming" class="switch" role="switch" aria-checked="true" aria-label="Activar escudo streaming"></button>
+          </div>
+
+          <div class="filter-card">
+            <div class="filter-card-info">
+              <div class="filter-title-row">
+                <h3>Escudo Anti-Molestias (Cookies y Anti-Adblock)</h3>
+                <span class="pill-count">CSS cero CPU</span>
+              </div>
+              <p>Oculta banners intrusivos de consentimiento de cookies y avisos emergentes anti-bloqueadores.</p>
+            </div>
+            <button id="opt-toggle-annoyances" class="switch" role="switch" aria-checked="true" aria-label="Activar escudo anti-molestias"></button>
+          </div>
+
+          <div class="filter-card">
+            <div class="filter-card-info">
+              <div class="filter-title-row">
+                <h3>Detector Offline de Suplantación (Anti-Phishing)</h3>
+                <span class="pill-count accent-rose">100% local • Privado</span>
+              </div>
+              <p>Analiza localmente si el dominio actual imita visualmente a un banco, tienda o servicio conocido mediante similitud de texto y te alerta antes de ingresar credenciales.</p>
+            </div>
+            <button id="opt-toggle-phishing" class="switch" role="switch" aria-checked="true" aria-label="Activar detector offline de suplantación"></button>
+          </div>
+
+          <div class="filter-card">
+            <div class="filter-card-info">
+              <div class="filter-title-row">
+                <h3>Escudo Anti-Fugas WebRTC</h3>
+                <span id="webrtc-status-pill" class="pill-count">0% CPU • Privacidad IP</span>
+              </div>
+              <p>Impide que páginas web expongan tu IP local o real mediante WebRTC (política nativa de Chromium). Recomendado si usas VPN • Actívalo solo si deseas ocultar tu IP local en WebRTC.</p>
+              <div id="webrtc-feedback" class="form-feedback" role="status" hidden></div>
+            </div>
+            <button id="opt-toggle-webrtc" class="switch" role="switch" aria-checked="true" aria-label="Activar escudo Anti-Fugas WebRTC"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 3: Whitelist -->
+      <section id="view-whitelist" class="view">
+        <div class="view-header">
+          <div>
+            <h1>Lista Blanca Inteligente</h1>
+            <p class="view-subtitle">Sitios pausados de forma permanente o temporal con reactivación automática.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="whitelist-form" class="domain-form">
+            <input id="whitelist-input" type="text" placeholder="Ej. midominio.com o https://ejemplo.org" autocomplete="off" />
+            <select id="whitelist-mode" class="domain-select" aria-label="Duración de la pausa">
+              <option value="15m">15 minutos</option>
+              <option value="1h">1 hora</option>
+              <option value="permanent" selected>Permanente</option>
+            </select>
+            <button class="btn-primary" type="submit">Agregar</button>
+          </form>
+          <div id="whitelist-feedback" class="form-feedback" role="status"></div>
+
+          <ul id="whitelist-list" class="domain-list"></ul>
+          <div id="whitelist-empty" class="empty-state">No hay sitios en la lista blanca todavía.</div>
+        </div>
+      </section>
+
+      <!-- View 4: Custom Rules -->
+      <section id="view-custom" class="view">
+        <div class="view-header">
+          <div>
+            <h1>Reglas Personalizadas</h1>
+            <p class="view-subtitle">Bloquea dominios específicos adicionales con prioridad alta en toda la navegación.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="custom-form" class="domain-form">
+            <input id="custom-input" type="text" placeholder="Ej. rastreador.ejemplo.com" autocomplete="off" />
+            <button class="btn-primary" type="submit">Bloquear Dominio</button>
+          </form>
+          <div id="custom-feedback" class="form-feedback" role="status"></div>
+
+          <ul id="custom-list" class="domain-list"></ul>
+          <div id="custom-empty" class="empty-state">No has agregado reglas personalizadas aún.</div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <div class="card-header">
+            <h2>Elementos Ocultos Personalizados</h2>
+            <span class="muted-note">Creados con el Selector Visual</span>
+          </div>
+          <ul id="custom-cosmetic-list" class="domain-list"></ul>
+          <div id="custom-cosmetic-empty" class="empty-state">Usa "Ocultar elemento" desde el popup para ocultar cualquier anuncio o bloque visual en un sitio.</div>
+        </div>
+      </section>
+
+      <!-- View 5: Performance & Backup -->
+      <section id="view-performance" class="view">
+        <div class="view-header">
+          <div>
+            <h1>Rendimiento y Respaldo</h1>
+            <p class="view-subtitle">Arquitectura optimizada para consumir menos memoria y batería en tu navegador.</p>
+          </div>
+        </div>
+
+        <div class="perf-grid">
+          <div class="perf-card">
+            <h3>Motor Nativo C++ (DNR)</h3>
+            <p>Tanto el bloqueo de anuncios/malware como la limpieza de parámetros URL ocurren directamente en el motor C++ de Chromium.</p>
+          </div>
+          <div class="perf-card">
+            <h3>Escudos Sin Sondeo</h3>
+            <p>Las pausas temporales usan <code>chrome.alarms</code>, Anti-ClickFix solo actúa al escribir en el portapapeles y el detector de botones solo corre en <code>hover</code>.</p>
+          </div>
+          <div class="perf-card">
+            <h3>Cosmética Sin Sobrecarga</h3>
+            <p>Una sola etiqueta <code>&lt;style&gt;</code> inyectada al inicio, sin <code>MutationObserver</code> ni escaneos repetitivos del DOM.</p>
+          </div>
+        </div>
+
+        <div class="card backup-card">
+          <div class="backup-info">
+            <h2>Copia de Seguridad de Configuración</h2>
+            <p>Exporta o restaura tus listas activas, escudos, lista blanca y reglas personalizadas en formato JSON.</p>
+          </div>
+          <div class="backup-actions">
+            <button id="btn-export" class="btn-secondary" type="button">Exportar JSON</button>
+            <label class="btn-primary file-btn">
+              Importar JSON
+              <input id="input-import" type="file" accept="application/json,.json" hidden />
+            </label>
+          </div>
+          <div id="backup-feedback" class="form-feedback" role="status"></div>
+        </div>
+      </section>
+
+      <!-- View 6: About -->
+      <section id="view-about" class="view">
+        <div class="view-header">
+          <div>
+            <h1>Acerca de AC Block</h1>
+            <p class="view-subtitle">Bloqueador de publicidad, privacidad y seguridad web de bajo consumo.</p>
+          </div>
+        </div>
+
+        <div class="card about-hero">
+          <div class="about-hero-head">
+            <img src="../icons/icon48.png" alt="AC Block" class="about-logo" />
+            <div>
+              <div class="about-title-row">
+                <h2>AC Block</h2>
+                <span class="about-version-pill">v1.2.0</span>
+              </div>
+              <p class="about-tagline">Protección web rápida y ligera para tu navegador</p>
+            </div>
+          </div>
+          <p class="about-summary">
+            AC Block protege tu navegación frente a anuncios intrusivos, ventanas emergentes, rastreadores en línea y sitios peligrosos. Combina el motor de filtrado nativo de Chromium en C++ con más de 80,000 reglas y escudos activos ligeros para mantener tus páginas limpias sin ralentizar tu equipo.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-feature">
+            <h3>Publicidad y Popunders</h3>
+            <p>Bloquea banners, anuncios invasivos, ventanas emergentes y scripts proxy ocultos.</p>
+          </div>
+          <div class="about-feature">
+            <h3>Privacidad y URLs Limpias</h3>
+            <p>Detiene rastreadores en línea y elimina parámetros de seguimiento (<code>utm</code>, <code>fbclid</code>, <code>gclid</code>).</p>
+          </div>
+          <div class="about-feature">
+            <h3>Seguridad Activa</h3>
+            <p>Protege contra malware, criptomineros, botones de descarga falsos y secuestro de portapapeles (<em>Anti-ClickFix</em>).</p>
+          </div>
+          <div class="about-feature">
+            <h3>Bajo Consumo</h3>
+            <p>Motor nativo Manifest V3 sin escaneos continuos del DOM para preservar memoria y batería.</p>
+          </div>
+        </div>
+
+        <div class="card about-credits">
+          <h2>Créditos</h2>
+          <p class="about-author">Desarrollado por <strong>Cristian S.</strong></p>
+          <p class="about-note">
+            Filtros de red basados en listas abiertas mantenidas por la comunidad: EasyList, EasyList Spanish, EasyPrivacy, Peter Lowe, uBlock Origin Filters, HaGeZi y Phishing Army.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
