@@ -1,5 +1,5 @@
 /**
- * AC Block — Escudo Streaming para Twitch (MAIN world)
+ * NullAD — Escudo Streaming para Twitch (MAIN world)
  * 1. Limpia banners display (Amazon/Twitch) y tarjetas patrocinadas en el directorio sin falsos positivos.
  * 2. Neutraliza marcadores de anuncios SSAI en playlists HLS (.m3u8) y envuelve Workers de reproducción.
  */
@@ -17,13 +17,13 @@
 
   function reportBlocked(kind) {
     window.dispatchEvent(
-      new CustomEvent("ac-block-streaming-blocked", {
+      new CustomEvent("nullad-streaming-blocked", {
         detail: { site: "twitch.tv", kind }
       })
     );
   }
 
-  window.addEventListener("ac-block-config", (e) => {
+  window.addEventListener("nullad-config", (e) => {
     if (e.detail && typeof e.detail.streamingShield === "boolean") {
       shieldActive = e.detail.streamingShield;
       if (shieldActive) {

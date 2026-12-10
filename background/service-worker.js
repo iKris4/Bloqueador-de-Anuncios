@@ -1,5 +1,5 @@
 /**
- * AC Block — Background Service Worker (Manifest V3)
+ * NullAD — Background Service Worker (Manifest V3)
  * Motor nativo declarativeNetRequest, pausa temporal con chrome.alarms,
  * limpiador de URLs, telemetría diferida y registro de escudos activos.
  */
@@ -26,7 +26,7 @@ const LIVE_TRACKERS_MAX = 500;
 const MAX_RECENT_ITEMS = 50;
 const FLUSH_DELAY_MS = 1500;
 const ALARM_PREFIX = "whitelist_expire_";
-const AUTO_UPDATE_ALARM = "ac_block_auto_update_filters";
+const AUTO_UPDATE_ALARM = "nullad_auto_update_filters";
 
 const FEATURE_FLAGS = [
   "cosmeticEnabled",
@@ -468,7 +468,7 @@ async function syncDNR(state) {
   });
 
   await chrome.action.setTitle({
-    title: state.enabled ? "AC Block — Protección Activa" : "AC Block — Protección Pausada"
+    title: state.enabled ? "NullAD — Protección Activa" : "NullAD — Protección Pausada"
   });
 }
 
@@ -494,7 +494,7 @@ async function syncWebRTCPrivacy(state) {
     return {
       ok: false,
       status,
-      reason: "Permiso 'privacy' no activo. Recarga AC Block en chrome://extensions."
+      reason: "Permiso 'privacy' no activo. Recarga NullAD en chrome://extensions."
     };
   }
   if (status.levelOfControl === "controlled_by_other_extensions") {

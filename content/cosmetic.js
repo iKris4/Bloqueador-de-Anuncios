@@ -1,12 +1,12 @@
 /**
- * AC Block — Ultra-Lightweight CSS Cosmetic Filter (document_start)
+ * NullAD — Ultra-Lightweight CSS Cosmetic Filter (document_start)
  * Inyecta una sola hoja de estilos estática sin MutationObserver ni bucles en DOM.
  */
 
 (() => {
-  const STYLE_ID = "ac-block-cosmetic";
-  const SITE_STYLE_ID = "ac-block-cosmetic-site";
-  const ANNOYANCES_STYLE_ID = "ac-block-annoyances";
+  const STYLE_ID = "nullad-cosmetic";
+  const SITE_STYLE_ID = "nullad-cosmetic-site";
+  const ANNOYANCES_STYLE_ID = "nullad-annoyances";
   let currentShouldHide = false;
   let currentAnnoyances = false;
   let currentTabId = null;

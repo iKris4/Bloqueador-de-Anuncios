@@ -1,5 +1,5 @@
 /**
- * AC Block — Escudo Anti-ClickFix / Secuestro de Portapapeles (MAIN world)
+ * NullAD — Escudo Anti-ClickFix / Secuestro de Portapapeles (MAIN world)
  * Intercepta intentos maliciosos de páginas web de copiar comandos ejecutables
  * (PowerShell, mshta, cmd, certutil, curl|sh) al portapapeles.
  */
@@ -28,19 +28,19 @@
     const clean = text.replace(/\s+/g, " ").trim();
     const preview = clean.length > 140 ? `${clean.slice(0, 140)}…` : clean;
     window.dispatchEvent(
-      new CustomEvent("ac-block-clipboard-blocked", {
+      new CustomEvent("nullad-clipboard-blocked", {
         detail: { preview, fullText: text }
       })
     );
   }
 
-  window.addEventListener("ac-block-config", (e) => {
+  window.addEventListener("nullad-config", (e) => {
     if (e.detail && typeof e.detail.clipboardGuard === "boolean") {
       guardActive = e.detail.clipboardGuard;
     }
   });
 
-  window.addEventListener("ac-block-clipboard-allow-once", (e) => {
+  window.addEventListener("nullad-clipboard-allow-once", (e) => {
     const text = e.detail?.text;
     if (typeof text === "string" && origWriteText && navigator.clipboard) {
       allowOnceText = text;
@@ -63,7 +63,7 @@
             }
             if (isMaliciousPayload(text)) {
               notifyBlocked(text);
-              return Promise.reject(new DOMException("Bloqueado por AC Block (Anti-ClickFix)", "NotAllowedError"));
+              return Promise.reject(new DOMException("Bloqueado por NullAD (Anti-ClickFix)", "NotAllowedError"));
             }
           }
           return origWriteText(text);

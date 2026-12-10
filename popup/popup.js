@@ -1,5 +1,5 @@
 /**
- * AC Block — Popup Controller
+ * NullAD — Popup Controller
  */
 
 (() => {

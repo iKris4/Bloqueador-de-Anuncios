@@ -1,5 +1,5 @@
 /**
- * AC Block — Escudos Activos en Página (ISOLATED world)
+ * NullAD — Escudos Activos en Página (ISOLATED world)
  * 1. Puente de configuración y alertas visuales para Anti-ClickFix (Shadow DOM).
  * 2. Detector heurístico bajo demanda (solo en hover) de botones de descarga falsos y capas invisibles.
  */
@@ -91,7 +91,7 @@
         };
 
         window.dispatchEvent(
-          new CustomEvent("ac-block-config", {
+          new CustomEvent("nullad-config", {
             detail: {
               enabled: active,
               clipboardGuard: shieldsConfig.clipboardGuard,
@@ -156,7 +156,7 @@
     if (toastTimer) clearTimeout(toastTimer);
 
     toastHost = document.createElement("div");
-    toastHost.id = "ac-block-toast-host";
+    toastHost.id = "nullad-toast-host";
     toastHost.style.cssText =
       "position:fixed;top:16px;right:16px;z-index:2147483647;max-width:360px;font-family:Inter,system-ui,sans-serif;";
 
@@ -232,7 +232,7 @@
         }
       </style>
       <div class="box" role="alert">
-        <div class="head"><span class="dot"></span>AC Block bloqueó un intento de ClickFix</div>
+        <div class="head"><span class="dot"></span>NullAD bloqueó un intento de ClickFix</div>
         <div class="desc">Esta página intentó copiar silenciosamente un comando ejecutable a tu portapapeles:</div>
         <div class="code" id="preview"></div>
         <div class="actions">
@@ -249,7 +249,7 @@
     });
     shadow.getElementById("allow").addEventListener("click", () => {
       window.dispatchEvent(
-        new CustomEvent("ac-block-clipboard-allow-once", {
+        new CustomEvent("nullad-clipboard-allow-once", {
           detail: { text: fullText }
         })
       );
@@ -264,7 +264,7 @@
     }, 12000);
   }
 
-  window.addEventListener("ac-block-clipboard-blocked", (e) => {
+  window.addEventListener("nullad-clipboard-blocked", (e) => {
     const preview = e.detail?.preview || "";
     const fullText = e.detail?.fullText || "";
     showClickFixToast(preview, fullText);
@@ -275,7 +275,7 @@
     });
   });
 
-  window.addEventListener("ac-block-streaming-blocked", (e) => {
+  window.addEventListener("nullad-streaming-blocked", (e) => {
     chrome.runtime.sendMessage({
       type: "RECORD_SHIELD_EVENT",
       category: "streaming",
@@ -283,7 +283,7 @@
     });
   });
 
-  window.addEventListener("ac-block-popunder-blocked", (e) => {
+  window.addEventListener("nullad-popunder-blocked", (e) => {
     chrome.runtime.sendMessage({
       type: "RECORD_SHIELD_EVENT",
       category: "popunder",
@@ -304,7 +304,7 @@
   function ensureTooltip() {
     if (tooltipHost && document.documentElement.contains(tooltipHost)) return;
     tooltipHost = document.createElement("div");
-    tooltipHost.id = "ac-block-hover-tip";
+    tooltipHost.id = "nullad-hover-tip";
     tooltipHost.style.cssText =
       "position:fixed;top:0;left:0;z-index:2147483646;pointer-events:none;display:none;";
     const shadow = tooltipHost.attachShadow({ mode: "closed" });
@@ -392,7 +392,7 @@
       if (isLarge && isClickable && isTransparent) {
         return {
           el: target,
-          reason: "⚠ AC Block: Capa invisible detectada (posible anuncio oculto)"
+          reason: "⚠ NullAD: Capa invisible detectada (posible anuncio oculto)"
         };
       }
     }
@@ -679,7 +679,7 @@
     const official = finding.brand.officialDomains[0];
 
     phishingBannerHost = document.createElement("div");
-    phishingBannerHost.id = "ac-block-phishing-banner";
+    phishingBannerHost.id = "nullad-phishing-banner";
     phishingBannerHost.style.cssText =
       "position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:2147483647;width:min(540px,calc(100vw - 24px));font-family:Inter,system-ui,sans-serif;";
 
@@ -768,7 +768,7 @@
         }
       </style>
       <div class="banner" role="alert">
-        <div class="head"><span class="dot"></span>Posible sitio fraudulento detectado por AC Block</div>
+        <div class="head"><span class="dot"></span>Posible sitio fraudulento detectado por NullAD</div>
         <div class="body" id="reason"></div>
         <div class="meta">
           <div>Sitio actual: <b id="cur-host"></b></div>
@@ -797,7 +797,7 @@
 
     shadow.getElementById("btn-continue").addEventListener("click", () => {
       try {
-        sessionStorage.setItem(`ac_block_phishing_dismissed_${host}`, "1");
+        sessionStorage.setItem(`nullad_phishing_dismissed_${host}`, "1");
       } catch {
         // Ignorar si sessionStorage está restringido
       }
@@ -812,7 +812,7 @@
 
     const host = location.hostname;
     try {
-      if (sessionStorage.getItem(`ac_block_phishing_dismissed_${host}`) === "1") {
+      if (sessionStorage.getItem(`nullad_phishing_dismissed_${host}`) === "1") {
         phishingChecked = true;
         return;
       }
@@ -981,7 +981,7 @@
     pickerLocked = false;
 
     pickerHost = document.createElement("div");
-    pickerHost.id = "ac-block-picker-host";
+    pickerHost.id = "nullad-picker-host";
     pickerHost.style.cssText =
       "position:fixed;inset:0;z-index:2147483647;pointer-events:none;font-family:Inter,system-ui,sans-serif;";
 
@@ -1068,7 +1068,7 @@
       <div class="hl" id="hl"></div>
       <div class="bar" id="bar" hidden>
         <div class="title">
-          <span>Selector Visual — AC Block</span>
+          <span>Selector Visual — NullAD</span>
           <span class="hint">ESC para cancelar</span>
         </div>
         <input type="text" id="sel" aria-label="Selector CSS" />
